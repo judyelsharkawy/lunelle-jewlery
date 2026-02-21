@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lunelle Jewelry | Handcrafted Elegance</title>
+    
+    <!-- CSS Dependencies -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Browser Compatibility: Babel allows Chrome to run .tsx files directly -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script>
+      // Polyfill 'process.env' for browser compatibility with API services
+      window.process = window.process || { env: { API_KEY: '' } };
+      
+      // Configure Tailwind for the specific Lunelle color palette
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            colors: {
+              lunelle: {
+                beige: '#F8F5F2',      /* Ivory Background */
+                'warm-beige': '#EDE6DF', /* Warm Accent */
+                pink: '#CFA5A0',       /* Dusty Rose Accent */
+                taupe: '#B8AFA6',      /* Soft Secondary */
+                dark: '#3E3A37',       /* Primary Text */
+                gold: '#C6A75E',       /* Muted Accents */
+              }
+            },
+            animation: {
+              'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 3s ease-in-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <style>
+      body {
+        margin: 0;
+        background-color: #F8F5F2; 
+        color: #3E3A37; 
+        overflow-x: hidden;
+      }
+      .glass {
+        background: rgba(248, 245, 242, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #F8F5F2;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #CFA5A0; 
+        border-radius: 10px;
+      }
+    </style>
+
+    <!-- Import Map for Modern Module Resolution -->
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@^19.2.4",
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "react-dom": "https://esm.sh/react-dom@^19.2.4",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+        "@google/genai": "https://esm.sh/@google/genai@^1.41.0",
+        "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    
+    <!-- The main entry point. Chrome will use Babel to transpile this .tsx module in real-time -->
+    <script type="text/babel" data-presets="react,typescript" data-type="module" src="index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

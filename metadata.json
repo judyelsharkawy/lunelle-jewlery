@@ -1,0 +1,8 @@
+{
+  "name": "Copy of Lunelle Jewelry",
+  "description": "A minimal, elegant, and dreamy handmade jewelry brand website with Vercel-inspired motion and high-end aesthetics.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
